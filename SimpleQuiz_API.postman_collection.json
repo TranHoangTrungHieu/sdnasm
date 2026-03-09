@@ -1,0 +1,361 @@
+{
+	"info": {
+		"_postman_id": "simplequiz-api-collection",
+		"name": "SimpleQuiz API",
+		"description": "Complete API collection for SimpleQuiz application - Assignment 1",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Quizzes",
+			"item": [
+				{
+					"name": "Get All Quizzes",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/quizzes",
+							"host": ["{{baseUrl}}"],
+							"path": ["quizzes"]
+						},
+						"description": "Get all quizzes with populated questions (Task 2)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Quiz by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/quizzes/{{quizId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["quizzes", "{{quizId}}"]
+						},
+						"description": "Get specific quiz by ID with all questions populated (Task 2)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Quiz with Capital Filter",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/quizzes/{{quizId}}/populate",
+							"host": ["{{baseUrl}}"],
+							"path": ["quizzes", "{{quizId}}", "populate"]
+						},
+						"description": "Get quiz with only questions containing 'capital' keyword (Task 3)"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Quiz",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const response = pm.response.json();",
+									"    pm.environment.set('quizId', response._id);",
+									"    console.log('Quiz ID saved:', response._id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"World Geography Quiz\",\n  \"description\": \"Test your knowledge of world capitals and geography\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/quizzes",
+							"host": ["{{baseUrl}}"],
+							"path": ["quizzes"]
+						},
+						"description": "Create a new quiz (Task 2)"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Quiz",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Updated Geography Quiz\",\n  \"description\": \"Updated description for the quiz\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/quizzes/{{quizId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["quizzes", "{{quizId}}"]
+						},
+						"description": "Update an existing quiz (Task 2)"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Quiz",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/quizzes/{{quizId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["quizzes", "{{quizId}}"]
+						},
+						"description": "Delete a quiz (Task 2)"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Single Question in Quiz",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const response = pm.response.json();",
+									"    pm.environment.set('questionId', response.question._id);",
+									"    console.log('Question ID saved:', response.question._id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"text\": \"What is the capital of France?\",\n  \"options\": [\"London\", \"Paris\", \"Berlin\", \"Madrid\"],\n  \"keywords\": [\"capital\", \"france\", \"geography\", \"europe\"],\n  \"correctAnswerIndex\": 1\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/quizzes/{{quizId}}/question",
+							"host": ["{{baseUrl}}"],
+							"path": ["quizzes", "{{quizId}}", "question"]
+						},
+						"description": "Create a single question and add it to the quiz (Task 4)"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Multiple Questions in Quiz",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"questions\": [\n    {\n      \"text\": \"What is the capital of Germany?\",\n      \"options\": [\"Munich\", \"Hamburg\", \"Berlin\", \"Frankfurt\"],\n      \"keywords\": [\"capital\", \"germany\", \"geography\", \"europe\"],\n      \"correctAnswerIndex\": 2\n    },\n    {\n      \"text\": \"What is the capital of Italy?\",\n      \"options\": [\"Venice\", \"Milan\", \"Rome\", \"Naples\"],\n      \"keywords\": [\"capital\", \"italy\", \"geography\", \"europe\"],\n      \"correctAnswerIndex\": 2\n    },\n    {\n      \"text\": \"What is the capital of Spain?\",\n      \"options\": [\"Barcelona\", \"Madrid\", \"Valencia\", \"Seville\"],\n      \"keywords\": [\"capital\", \"spain\", \"geography\", \"europe\"],\n      \"correctAnswerIndex\": 1\n    },\n    {\n      \"text\": \"Which river is the longest in the world?\",\n      \"options\": [\"Amazon\", \"Nile\", \"Yangtze\", \"Mississippi\"],\n      \"keywords\": [\"river\", \"geography\", \"nature\"],\n      \"correctAnswerIndex\": 1\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/quizzes/{{quizId}}/questions",
+							"host": ["{{baseUrl}}"],
+							"path": ["quizzes", "{{quizId}}", "questions"]
+						},
+						"description": "Create multiple questions and add them to the quiz (Task 5)"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Questions",
+			"item": [
+				{
+					"name": "Get All Questions",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/questions",
+							"host": ["{{baseUrl}}"],
+							"path": ["questions"]
+						},
+						"description": "Get all questions (Task 2)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Question by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/questions/{{questionId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["questions", "{{questionId}}"]
+						},
+						"description": "Get specific question by ID (Task 2)"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Question (Standalone)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const response = pm.response.json();",
+									"    pm.environment.set('questionId', response._id);",
+									"    console.log('Question ID saved:', response._id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"text\": \"What is the largest ocean?\",\n  \"options\": [\"Atlantic\", \"Pacific\", \"Indian\", \"Arctic\"],\n  \"keywords\": [\"ocean\", \"geography\", \"nature\"],\n  \"correctAnswerIndex\": 1\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/questions",
+							"host": ["{{baseUrl}}"],
+							"path": ["questions"]
+						},
+						"description": "Create a standalone question (Task 2)"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Question and Attach to Quiz",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"quizId\": \"{{quizId}}\",\n  \"text\": \"What is the capital of Japan?\",\n  \"options\": [\"Osaka\", \"Kyoto\", \"Tokyo\", \"Hiroshima\"],\n  \"keywords\": [\"capital\", \"japan\", \"asia\", \"geography\"],\n  \"correctAnswerIndex\": 2\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/questions",
+							"host": ["{{baseUrl}}"],
+							"path": ["questions"]
+						},
+						"description": "Create a question and attach it to a quiz using quizId in body (Task 2)"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Question",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"text\": \"Updated question text\",\n  \"options\": [\"Option A\", \"Option B\", \"Option C\", \"Option D\"],\n  \"keywords\": [\"updated\", \"test\"],\n  \"correctAnswerIndex\": 0\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/questions/{{questionId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["questions", "{{questionId}}"]
+						},
+						"description": "Update an existing question (Task 2)"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Question",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/questions/{{questionId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["questions", "{{questionId}}"]
+						},
+						"description": "Delete a question (Task 2)"
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:5000",
+			"type": "string"
+		},
+		{
+			"key": "quizId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "questionId",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
